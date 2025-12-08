@@ -1,4 +1,4 @@
-# 컴포트성형외과 랜딩페이지
+# C사 성형외과 랜딩페이지
 
 ## 적용 기술
 - HTML5 / CSS3 / Vanilla JavaScript
