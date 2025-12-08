@@ -113,6 +113,8 @@ body {
     overflow-x: hidden;
     position: relative;
     /* scroll-snap-type: y mandatory; */ /* 스크롤 스냅 제거 - 부드러운 스크롤 */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* iOS 부드러운 스크롤 */
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
     overscroll-behavior: none; /* 오버스크롤 방지 */
     flex-shrink: 0;
