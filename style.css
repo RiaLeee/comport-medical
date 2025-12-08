@@ -22,10 +22,91 @@ body {
     align-items: center;
 }
 
+/* ===== 이중 컨테이너 레이아웃 ===== */
+.dual-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    height: 100%;
+    width: 100%;
+}
+
+/* 왼쪽 데스크톱 프리뷰 (PC에서만 표시) */
+.desktop-preview {
+    display: none;
+    width: 420px;
+    min-width: 420px;
+    max-width: 420px;
+    height: 100vh;
+    background: #ECECEC;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.desktop-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 프리뷰 아이콘 컨테이너 */
+.preview-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 60px;
+    gap: 20px;
+}
+
+.preview-icons img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 아이콘 가로 배치 (04, 05) */
+.preview-icons-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 360px;
+}
+
+.preview-icons-row img {
+    flex: none;
+    width: 40px;
+    height: auto;
+}
+
+/* landing_if09 크기 조정 */
+.preview-icons .icon-small {
+    align-self: flex-start;
+}
+
+/* landing_if03 크기 조정 */
+.preview-icons .icon-medium {
+    align-self: flex-start;
+}
+
+/* 데스크톱에서 이중 컨테이너 표시 */
+@media (min-width: 841px) {
+    .desktop-preview {
+        display: block;
+    }
+}
+
 /* ===== 페이지 래퍼 (스크롤 컨테이너) ===== */
 .page-wrapper {
-    width: 100%;
-    max-width: 480px;
+    width: 420px;
+    min-width: 420px;
+    max-width: 420px;
     height: 100vh;
     background: #fff;
     overflow-y: auto;
@@ -34,6 +115,9 @@ body {
     scroll-snap-type: y mandatory;
     box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
     overscroll-behavior: none; /* 오버스크롤 방지 */
+    flex-shrink: 0;
+    /* 플로팅 메뉴 원형이 page-wrapper 밖으로 넘치지 않도록 클리핑 */
+    clip-path: inset(0);
 }
 
 /* ===== 스크롤바 커스텀 스타일 ===== */
@@ -155,9 +239,730 @@ body {
     display: block;
 }
 
+/* 배경 이미지가 있는 이미지 섹션 */
+.image-with-bg {
+    background-image: url('assets/images/landing_if02.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.image-with-bg img {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== 실시간 신청자 현황 ===== */
+.applicant-section {
+    width: 100%;
+    background-image: url('assets/images/landing_if02.png');
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* 어두운 오버레이 */
+.applicant-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 0;
+}
+
+/* 콘텐츠가 오버레이 위에 표시되도록 */
+.applicant-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.applicant-title {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.applicant-title .highlight {
+    color: #5CB3FF;
+    font-weight: 700;
+}
+
+.applicant-count {
+    color: #fff;
+    font-size: 60px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1;
+}
+
+.applicant-count span {
+    font-size: 72px;
+    color: #fff;
+}
+
+.applicant-count .underline {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+}
+
+.applicant-table {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+    background: #0A6ECD;
+    color: #fff;
+    padding: 12px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.table-body {
+    max-height: 200px;
+    overflow-y: hidden;
+    position: relative;
+}
+
+.table-body-inner {
+    transition: transform 0.5s ease-out;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+    padding: 4px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 11px;
+    align-items: center;
+    height: 25px;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row span {
+    text-align: center;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.status-waiting {
+    background: #1a3a6e;
+    color: #fff;
+    padding: 2px 10px;
+}
+
+.status-complete {
+    background: #999;
+    color: #fff;
+    padding: 2px 10px;
+}
+
+/* 스크롤 애니메이션 */
+.table-body-inner.scrolling {
+    animation: scrollUp 0.5s ease-out forwards;
+}
+
+@keyframes scrollUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-25px);
+    }
+}
+
+/* ===== 이벤트 신청 폼 ===== */
+.form-section {
+    width: 100%;
+    background: linear-gradient(180deg, #4a90a4 0%, #2d6a7a 100%);
+    padding: 30px 20px;
+}
+
+.form-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group:last-of-type {
+    margin-bottom: 20px;
+}
+
+/* 라디오 그룹 */
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    min-width: 80px;
+}
+
+.radio-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+
+.radio-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0A6ECD;
+    cursor: pointer;
+}
+
+/* 크기 입력 */
+.size-input {
+    flex: 1;
+}
+
+.size-input input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+}
+
+.size-input input::placeholder {
+    color: #999;
+}
+
+/* 텍스트 입력 */
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #333;
+    border-radius: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.form-input::placeholder {
+    color: #999;
+}
+
+/* 체크박스 */
+.checkbox-group {
+    text-align: center;
+}
+
+.checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0A6ECD;
+    cursor: pointer;
+}
+
+/* 제출 버튼 */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: #0A6ECD;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #0859b0;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* 에러 메시지 */
+.error-message {
+    display: none;
+    color: #ff0000;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ===== 플로팅 메뉴 ===== */
+.floating-menu {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 3000;
+}
+
+/* 배경 오버레이 - page-wrapper 내에서만 적용 */
+.floating-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 2999;
+    pointer-events: none;
+    /* page-wrapper 영역에만 보이도록 클리핑 - JS로 계산 */
+}
+
+.floating-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 메인 버튼 */
+.floating-main-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    z-index: 3002;
+    transition: transform 0.3s ease;
+}
+
+.floating-main-btn img {
+    width: 60px;
+    height: 60px;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.3s ease;
+}
+
+.floating-main-btn .icon-open {
+    opacity: 1;
+    top: 60px; /* 아래로 이동 */
+}
+
+.floating-main-btn .icon-close {
+    opacity: 0;
+    top: 60px; /* icon-open과 동일한 위치 */
+}
+
+.floating-menu.active .floating-main-btn .icon-open {
+    opacity: 0;
+}
+
+.floating-menu.active .floating-main-btn .icon-close {
+    opacity: 1;
+}
+
+.floating-main-btn:hover {
+    transform: scale(1.1);
+}
+
+/* 서브 메뉴 - 원형 배치 */
+.floating-sub-menu {
+    position: absolute;
+    bottom: -60px; /* 60px 아래로 이동 */
+    right: 0;
+    width: 60px;
+    height: 60px;
+}
+
+/* 1/4 원형 흰색 배경 - 우측 하단 모서리 기준 */
+.floating-menu.active::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; /* -140px에서 60px 더 아래로 */
+    right: -140px;
+    width: 320px;
+    height: 320px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 3000;
+    box-shadow: -5px -5px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    animation: fadeInQuarter 0.3s ease forwards;
+}
+
+@keyframes fadeInQuarter {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.floating-sub-btn {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.floating-sub-btn img {
+    width: auto;
+    height: auto;
+    max-width: none;
+    display: block;
+    transform: scale(0.35);
+}
+
+/* 아이콘 사이 구분선 컨테이너 */
+.floating-dividers {
+    position: absolute;
+    bottom: -30px; /* 30px에서 60px 아래로 이동 */
+    right: 30px;
+    width: 0;
+    height: 0;
+    z-index: 3002;
+    pointer-events: none;
+}
+
+/* 구분선 공통 스타일 */
+.floating-divider {
+    position: absolute;
+    background: #999;
+    width: 1px;
+    height: 35px;
+    opacity: 0;
+    transition: opacity 0.3s ease 0.2s;
+}
+
+.floating-menu.active .floating-divider {
+    opacity: 1;
+}
+
+/* plus_icon05(0°)와 plus_icon06(45°) 사이 - 22.5° 위치 (안쪽) */
+/* 반지름 60px 정도로 안쪽 배치 */
+.floating-divider:nth-child(1) {
+    bottom: 30px;
+    right: 30px;
+    transform: translate(-5px, -35px) rotate(-22.5deg);
+    transform-origin: center;
+}
+
+/* plus_icon06(45°)와 plus_icon07(90°) 사이 - 67.5° 위치 (안쪽) */
+.floating-divider:nth-child(2) {
+    bottom: 30px;
+    right: 30px;
+    transform: translate(-55px, 20px) rotate(-67.5deg);
+    transform-origin: center;
+}
+
+.floating-sub-btn span {
+    display: none;
+}
+
+/* 원형 배치 위치 - 활성화 시 */
+/* 전화상담 - 오른쪽 위 (1/4 원 안쪽) */
+.floating-menu.active .floating-sub-btn:nth-child(1) {
+    opacity: 1;
+    transform: scale(1) translate(0px, -110px);
+    transition-delay: 0.1s;
+    z-index: 3001;
+}
+
+/* 카톡상담 - 대각선 45° (균등 간격) */
+.floating-menu.active .floating-sub-btn:nth-child(2) {
+    opacity: 1;
+    transform: scale(1) translate(-78px, -78px);
+    transition-delay: 0.15s;
+    z-index: 3001;
+}
+
+/* 온라인상담 - 왼쪽 90° (균등 간격) */
+.floating-menu.active .floating-sub-btn:nth-child(3) {
+    opacity: 1;
+    transform: scale(1) translate(-110px, 0px);
+    transition-delay: 0.2s;
+    z-index: 3001;
+}
+
+.floating-sub-btn:hover {
+    transform: scale(1.1);
+}
+
+.floating-menu.active .floating-sub-btn:nth-child(1):hover {
+    transform: scale(1.1) translate(0px, -110px);
+}
+
+.floating-menu.active .floating-sub-btn:nth-child(2):hover {
+    transform: scale(1.1) translate(-78px, -78px);
+}
+
+.floating-menu.active .floating-sub-btn:nth-child(3):hover {
+    transform: scale(1.1) translate(-110px, 0px);
+}
+
+/* 플로팅 메뉴는 이제 page-wrapper 기준 absolute이므로 미디어쿼리 불필요 */
+
+/* ===== 상담 신청 모달 ===== */
+.consultation-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    /* JS로 page-wrapper 영역에 맞춤 */
+}
+
+.consultation-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 25px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-logo {
+    display: block;
+    margin: 0 auto 25px;
+    height: 40px;
+    width: auto;
+}
+
+.modal-form input[type="text"],
+.modal-form input[type="tel"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.modal-form input::placeholder {
+    color: #aaa;
+}
+
+.modal-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.modal-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+}
+
+.modal-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2196F3;
+}
+
+.privacy-link {
+    background: #eee;
+    color: #666;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.modal-error {
+    color: #e74c3c;
+    font-size: 13px;
+    text-align: center;
+    margin: 10px 0;
+    display: none;
+}
+
+.modal-error.show {
+    display: block;
+}
+
+.modal-submit {
+    width: 100%;
+    padding: 16px;
+    background: #2196F3;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s, opacity 0.3s;
+}
+
+.modal-submit:hover:not(:disabled) {
+    background: #1976D2;
+}
+
+.modal-submit:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ===== 카카오톡 채널 모달 ===== */
+.kakao-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.kakao-modal.active {
+    display: flex;
+}
+
+.kakao-modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    min-width: 250px;
+}
+
+.kakao-modal-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+/* ===== 네이버 톡톡 모달 ===== */
+.naver-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.naver-modal.active {
+    display: flex;
+}
+
+.naver-modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    min-width: 250px;
+}
+
+.naver-modal-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
 /* 모바일 화면에서 */
-@media (max-width: 480px) {
+@media (max-width: 420px) {
     .page-wrapper {
+        width: 100%;
+        min-width: 100%;
         max-width: 100%;
         box-shadow: none;
     }

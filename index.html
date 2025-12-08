@@ -7,13 +7,31 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 페이지 래퍼 (스크롤 컨테이너) -->
-    <div class="page-wrapper">
+    <!-- 이중 컨테이너 -->
+    <div class="dual-container">
+        <!-- 왼쪽: 데스크톱 프리뷰 (PC에서만 표시) -->
+        <div class="desktop-preview">
+            <div class="preview-icons">
+                <img src="assets/images/landing_if01.png" alt="아이콘1">
+                <img src="assets/images/landing_if02.png" alt="아이콘2">
+                <img src="assets/images/landing_if03.png" alt="아이콘3" class="icon-medium">
+                <div class="preview-icons-row">
+                    <img src="assets/images/landing_if04.png" alt="아이콘4" id="landingKakaoBtn" style="cursor: pointer;">
+                    <img src="assets/images/landing_if05.png" alt="아이콘5" id="landingNaverBtn" style="cursor: pointer;">
+                </div>
+                <img src="assets/images/landing_if09.png" alt="아이콘6" class="icon-small">
+            </div>
+        </div>
+
+        <!-- 오른쪽: 모바일 페이지 래퍼 (스크롤 컨테이너) -->
+        <div class="page-wrapper">
         <!-- 헤더 -->
         <header class="site-header">
             <div class="header-content">
                 <img src="assets/images/logo.png" alt="Comport Logo" class="header-logo">
-                <img src="assets/images/top_tel.png" alt="전화상담" class="header-tel">
+                <a href="tel:01090057241">
+                    <img src="assets/images/top_tel.png" alt="전화상담" class="header-tel">
+                </a>
             </div>
         </header>
 
@@ -69,9 +87,86 @@
         <section class="image-section">
             <img src="assets/images/mb11.jpg" alt="">
         </section>
-        <section class="image-section">
+        <section class="image-section image-with-bg">
             <img src="assets/images/mb12_txt___.png" alt="">
         </section>
+
+        <!-- 첫번째 이벤트 신청 폼 -->
+        <section class="form-section">
+            <div class="form-container">
+                <div class="form-group radio-group">
+                    <label class="form-label">· 리터치여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="retouch1" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="retouch1" value="1회">
+                            <span>1회</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="retouch1" value="2회이상">
+                            <span>2회이상</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 흉터여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="scar1" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="scar1" value="있음">
+                            <span>있음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 컬러여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="color1" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="color1" value="있음">
+                            <span>있음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 크기</label>
+                    <div class="size-input">
+                        <input type="text" name="size1" placeholder="EX) 10cm X 15cm / 명함3장">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="name1" class="form-input" placeholder="이름">
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" name="phone1" class="form-input" placeholder="연락처('-'제외한 숫자만)">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="privacy1" id="privacy1">
+                        <span>개인정보취급방침 및 마케팅활용동의</span>
+                    </label>
+                </div>
+
+                <p class="error-message" id="errorMessage1">위 정보를 모두 입력하시오</p>
+                <button type="button" class="submit-btn" id="submitBtn1">이벤트 신청하기</button>
+            </div>
+        </section>
+
         <section class="image-section">
             <img src="assets/images/mb13.jpg" alt="">
         </section>
@@ -115,13 +210,185 @@
         <section class="image-section">
             <img src="assets/images/mb24.jpg" alt="">
         </section>
-        <section class="image-section">
+        <section class="image-section image-with-bg">
             <img src="assets/images/mb12_txt___.png" alt="">
         </section>
+
+        <!-- 두번째 이벤트 신청 폼 -->
+        <section class="form-section">
+            <div class="form-container">
+                <div class="form-group radio-group">
+                    <label class="form-label">· 리터치여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="retouch2" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="retouch2" value="1회">
+                            <span>1회</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="retouch2" value="2회이상">
+                            <span>2회이상</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 흉터여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="scar2" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="scar2" value="있음">
+                            <span>있음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 컬러여부</label>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="color2" value="없음" checked>
+                            <span>없음</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="color2" value="있음">
+                            <span>있음</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label class="form-label">· 크기</label>
+                    <div class="size-input">
+                        <input type="text" name="size2" placeholder="EX) 10cm X 15cm / 명함3장">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="name2" class="form-input" placeholder="이름">
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" name="phone2" class="form-input" placeholder="연락처('-'제외한 숫자만)">
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="privacy2" id="privacy2">
+                        <span>개인정보취급방침 및 마케팅활용동의</span>
+                    </label>
+                </div>
+
+                <p class="error-message" id="errorMessage2">위 정보를 모두 입력하시오</p>
+                <button type="button" class="submit-btn" id="submitBtn2">이벤트 신청하기</button>
+            </div>
+        </section>
+
+        <!-- 실시간 신청자 현황 -->
+        <section class="applicant-section">
+            <h3 class="applicant-title">실시간 <span class="highlight">신/청/자</span> 현황</h3>
+            <div class="applicant-count">
+                <span id="totalCount" class="underline">56</span> 회
+            </div>
+            <div class="applicant-table">
+                <div class="table-header">
+                    <span>신청날짜</span>
+                    <span>성함</span>
+                    <span>문의</span>
+                    <span>처리현황</span>
+                </div>
+                <div class="table-body" id="applicantList">
+                    <!-- JS로 동적 생성 -->
+                </div>
+            </div>
+        </section>
+
         <section class="image-section">
             <img src="assets/images/footer.jpg" alt="">
         </section>
     </main>
+
+        <!-- 플로팅 메뉴 배경 오버레이 (page-wrapper 직접 자식) -->
+        <div class="floating-overlay" id="floatingOverlay"></div>
+
+        <!-- 플로팅 메뉴 -->
+        <div class="floating-menu">
+            <!-- 서브 메뉴 버튼들 -->
+            <div class="floating-sub-menu">
+                <a href="tel:01090057241" class="floating-sub-btn">
+                    <img src="assets/images/plus_icon05.png" alt="전화상담">
+                    <span>전화상담</span>
+                </a>
+                <a href="#" class="floating-sub-btn" id="kakaoBtn">
+                    <img src="assets/images/plus_icon06.png" alt="온라인상담">
+                    <span>온라인상담</span>
+                </a>
+                <a href="#" class="floating-sub-btn" id="onlineBtn">
+                    <img src="assets/images/plus_icon07.png" alt="닫기">
+                    <span>닫기</span>
+                </a>
+            </div>
+
+            <!-- 아이콘 사이 구분선 -->
+            <div class="floating-dividers">
+                <div class="floating-divider"></div>
+                <div class="floating-divider"></div>
+            </div>
+
+            <!-- 메인 버튼 -->
+            <button class="floating-main-btn" id="floatingToggle">
+                <img src="assets/images/plus_icon01.png" alt="문의하기" class="icon-open">
+                <img src="assets/images/plus_icon04.png" alt="전화상담" class="icon-close">
+            </button>
+        </div>
+
+        <!-- 카카오톡 채널 안내 모달 -->
+        <div class="kakao-modal" id="kakaoModal">
+            <div class="kakao-modal-content">
+                <button class="modal-close" id="kakaoModalClose">&times;</button>
+                <p class="kakao-modal-text">카카오톡 채널로 연결</p>
+            </div>
+        </div>
+
+        <!-- 네이버 톡톡 안내 모달 -->
+        <div class="naver-modal" id="naverModal">
+            <div class="naver-modal-content">
+                <button class="modal-close" id="naverModalClose">&times;</button>
+                <p class="naver-modal-text">네이버 톡톡으로 연결</p>
+            </div>
+        </div>
+
+        <!-- 상담 신청 모달 (page-wrapper 내부) -->
+        <div class="consultation-modal" id="consultationModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <img src="assets/images/logo.png" alt="Comfort Logo" class="modal-logo">
+
+                <div class="modal-form">
+                    <input type="text" id="modalName" placeholder="이름을 입력해주세요.">
+                    <input type="tel" id="modalPhone" placeholder="연락처 : - 제외 숫자만 입력">
+                    <input type="text" id="modalInquiry" placeholder="문의사항 (ex. 문신제거)">
+
+                    <div class="modal-checkbox">
+                        <label>
+                            <input type="checkbox" id="modalPrivacy">
+                            <span>개인정보 수집 및 이용동의(필수)</span>
+                        </label>
+                        <a href="#" class="privacy-link">자세히보기</a>
+                    </div>
+
+                    <p class="modal-error" id="modalError">모든 정보를 입력해주세요</p>
+                    <button type="button" class="modal-submit" id="modalSubmit" disabled>상담신청</button>
+                </div>
+            </div>
+        </div>
+    </div>
     </div>
 
     <script src="script.js"></script>
