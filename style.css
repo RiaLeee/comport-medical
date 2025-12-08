@@ -538,7 +538,7 @@ body {
 
 /* ===== 플로팅 메뉴 ===== */
 .floating-menu {
-    position: absolute;
+    position: fixed;
     bottom: 20px;
     right: 20px;
     z-index: 3000;
@@ -591,12 +591,12 @@ body {
 
 .floating-main-btn .icon-open {
     opacity: 1;
-    top: 60px; /* 아래로 이동 */
+    top: 0; /* 위치 조정 */
 }
 
 .floating-main-btn .icon-close {
     opacity: 0;
-    top: 60px; /* icon-open과 동일한 위치 */
+    top: 0; /* icon-open과 동일한 위치 */
 }
 
 .floating-menu.active .floating-main-btn .icon-open {
@@ -614,7 +614,7 @@ body {
 /* 서브 메뉴 - 원형 배치 */
 .floating-sub-menu {
     position: absolute;
-    bottom: -60px; /* 60px 아래로 이동 */
+    bottom: 0; /* 기본 위치 */
     right: 0;
     width: 60px;
     height: 60px;
@@ -624,7 +624,7 @@ body {
 .floating-menu.active::before {
     content: '';
     position: absolute;
-    bottom: -200px; /* -140px에서 60px 더 아래로 */
+    bottom: -140px; /* 기본 위치 */
     right: -140px;
     width: 320px;
     height: 320px;
@@ -669,7 +669,7 @@ body {
 /* 아이콘 사이 구분선 컨테이너 */
 .floating-dividers {
     position: absolute;
-    bottom: -30px; /* 30px에서 60px 아래로 이동 */
+    bottom: 30px; /* 위로 조정 */
     right: 30px;
     width: 0;
     height: 0;
@@ -684,11 +684,12 @@ body {
     width: 1px;
     height: 35px;
     opacity: 0;
-    transition: opacity 0.3s ease 0.2s;
+    transition: opacity 0.3s ease;
 }
 
 .floating-menu.active .floating-divider {
     opacity: 1;
+    transition: opacity 0.3s ease 0.2s;
 }
 
 /* plus_icon05(0°)와 plus_icon06(45°) 사이 - 22.5° 위치 (안쪽) */
@@ -753,7 +754,19 @@ body {
     transform: scale(1.1) translate(-110px, 0px);
 }
 
-/* 플로팅 메뉴는 이제 page-wrapper 기준 absolute이므로 미디어쿼리 불필요 */
+/* 데스크톱에서 컨테이너 기준으로 위치 조정 - 단일 컨테이너 */
+@media (min-width: 421px) and (max-width: 840px) {
+    .floating-menu {
+        right: calc(50% - 210px + 20px);
+    }
+}
+
+/* 데스크톱에서 이중 컨테이너 - 오른쪽 컨테이너 기준 */
+@media (min-width: 841px) {
+    .floating-menu {
+        right: calc(50% - 420px + 20px);
+    }
+}
 
 /* ===== 상담 신청 모달 ===== */
 .consultation-modal {
