@@ -12,3 +12,6 @@
 - **이벤트 신청 폼**: Google Sheets 연동으로 데이터 수집
 - **모달 시스템**: 카카오톡/네이버톡톡/온라인상담 모달
 - **스크롤 스냅**: 섹션별 부드러운 스크롤 전환
+
+# 배포
+https://rialeee.github.io/comport-medical/
